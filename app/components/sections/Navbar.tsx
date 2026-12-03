@@ -9,7 +9,7 @@ import { Menu } from "lucide-react";
 import { MobileSidebar } from "@/app/components/sections/MobileSidebar";
 import { primaryNavLinks } from "@/data/navigation";
 
-export function Navbar() {
+export function Navbar({ ctaHref = "/#contact" }: { ctaHref?: string }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
@@ -70,7 +70,7 @@ export function Navbar() {
               );
             })}
             <Link
-              href="/#contact"
+              href={ctaHref}
               className="book-pill ml-2 inline-flex items-center gap-4 rounded-full border bg-primary text-white px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] hover:bg-white hover:text-primary shadow-[0_18px_38px_-24px_rgba(7,29,64,0.22)]"
               data-testid="nav-cta"
             >
@@ -81,7 +81,7 @@ export function Navbar() {
 
           <div className="flex items-center gap-2 lg:hidden">
             <Link
-              href="/#contact"
+              href={ctaHref}
               className="inline-flex items-center rounded-full border bg-primary px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white shadow-[0_18px_38px_-24px_rgba(7,29,64,0.22)]"
               data-testid="nav-cta-mobile"
             >
@@ -106,6 +106,7 @@ export function Navbar() {
       <MobileSidebar
         open={open}
         pathname={pathname}
+        ctaHref={ctaHref}
         onClose={() => setOpen(false)}
       />
     </>

@@ -8,6 +8,7 @@ import {
 
 type ContactInquiryFormProps = {
   initialType: ContactInquiryTypeKey;
+  submitLabel?: string;
 };
 
 type ContactFormState = {
@@ -19,6 +20,7 @@ type ContactFormState = {
 
 export function ContactInquiryForm({
   initialType,
+  submitLabel = "Submit enquiry",
 }: ContactInquiryFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [form, setForm] = useState<ContactFormState>({
@@ -157,7 +159,7 @@ export function ContactInquiryForm({
           disabled={submitting}
           className=" max-w-md   px-6 py-4 book-pill ml-2 inline-flex items-center gap-4 rounded-full border bg-primary text-white px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] hover:bg-white hover:text-primary shadow-[0_18px_38px_-24px_rgba(7,29,64,0.22)]"
         >
-          <span className="relative z-10">{submitting ? "Submitting..." : "Submit enquiry"}</span>
+          <span className="relative z-10">{submitting ? "Submitting..." : submitLabel}</span>
         </button>
         </div>
         {status.type !== "idle" && (

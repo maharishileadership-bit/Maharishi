@@ -10,12 +10,14 @@ import { primaryNavLinks } from "@/data/navigation";
 type MobileSidebarProps = {
   open: boolean;
   pathname: string;
+  ctaHref?: string;
   onClose: () => void;
 };
 
 export function MobileSidebar({
   open,
   pathname,
+  ctaHref = "/#contact",
   onClose,
 }: MobileSidebarProps) {
   useEffect(() => {
@@ -122,7 +124,7 @@ export function MobileSidebar({
 
             <div className="border-t border-border/70 px-5 py-5">
               <Link
-                href="/#contact"
+                href={ctaHref}
                 onClick={onClose}
                 className="book-pill inline-flex w-full items-center justify-between rounded-full  px-8 py-4 text-sm font-semibold bg-primary
                 text-white uppercase tracking-[0.2em] text-primary shadow-[0_18px_50px_-28px_rgba(7,29,64,0.35)]"

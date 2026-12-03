@@ -20,6 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ],
     },
     {
+      url: new URL("/stress-and-anxiety", siteUrl).toString(),
+      lastModified: new Date("2026-12-03"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: new URL("/blog", siteUrl).toString(),
       lastModified,
       changeFrequency: "weekly",
