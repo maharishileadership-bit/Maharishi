@@ -76,9 +76,10 @@ export const effects = {
   cards: [
     {
       icon: "clarity",
-      image: "/images/stress/mental-clarity.jpg",
-      imageAlt: "A professional pressing his temples while working at a laptop",
-      imagePosition: "object-[50%_22%]",
+      // V2: Pexels photo 7793186 (free licence) — senior executive at a laptop.
+      image: "/images/stress/mental-clarity-v2.jpg",
+      imageAlt: "A senior executive holding his head in his hands while working at a laptop",
+      imagePosition: "object-[50%_30%]",
       title: "Mental Clarity",
       copy: "Difficulty concentrating, racing thoughts and decision fatigue can make even routine tasks feel demanding.",
     },
