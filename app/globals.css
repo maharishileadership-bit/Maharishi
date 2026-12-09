@@ -354,3 +354,10 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Dotted fill for the comparison (eyes-closed rest) bars in landing-page charts. */
+.rest-bar {
+  background-color: hsl(var(--sky) / 0.35);
+  background-image: radial-gradient(hsl(var(--primary) / 0.55) 0.8px, transparent 1px);
+  background-size: 5px 5px;
+}

@@ -61,30 +61,45 @@ export const effects = {
   titleAccent: "Everything Feels Harder",
   subheading:
     "Chronic stress can change how your brain and body function, affecting everything from everyday decisions to long-term health.",
-  // Card images are still "to be added" in the approved document; cards are icon-led until then.
+  // The approved document leaves card images "to be added"; these are free-licence stock photos (Pexels) chosen as stand-ins.
   cards: [
     {
       icon: "clarity",
+      image: "/images/stress/mental-clarity.jpg",
+      imageAlt: "A professional pressing his temples while working at a laptop",
+      imagePosition: "object-[50%_22%]",
       title: "Mental Clarity",
       copy: "Difficulty concentrating, racing thoughts and decision fatigue can make even routine tasks feel demanding.",
     },
     {
       icon: "sleep",
+      image: "/images/stress/sleep-recovery.jpg",
+      imageAlt: "A woman lying awake in bed with a hand on her forehead",
+      imagePosition: "object-center",
       title: "Sleep and Recovery",
       copy: "Persistent stress can interfere with restful sleep, leaving you tired even after a full night in bed.",
     },
     {
       icon: "emotion",
+      image: "/images/stress/emotional-wellbeing.jpg",
+      imageAlt: "A woman resting her chin on her hands, deep in thought",
+      imagePosition: "object-[50%_18%]",
       title: "Emotional Well-being",
       copy: "Irritability, anxiety and emotional reactivity can colour how you experience everyday situations.",
     },
     {
       icon: "heart",
+      image: "/images/stress/physical-health.jpg",
+      imageAlt: "A blood pressure reading being taken with an arm cuff",
+      imagePosition: "object-center",
       title: "Physical Health",
       copy: "Prolonged stress is associated with elevated blood pressure and other changes that can affect heart health.",
     },
     {
       icon: "energy",
+      image: "/images/stress/energy-performance.jpg",
+      imageAlt: "A tired team with their heads in their hands around a laptop",
+      imagePosition: "object-[50%_35%]",
       title: "Energy and Performance",
       copy: "Mental fatigue and poor recovery can make it harder to sustain focus, creativity and consistent performance.",
     },
@@ -108,20 +123,44 @@ export const solution = {
     body: "Most meditation keeps the mind active at the surface: watching the breath, observing thoughts or holding focus. TM works the other way. Mental activity naturally quietens until the mind goes beyond thought. With nothing to force, TM is easier to master, and a pleasure to practise.",
     comparisonCaption:
       "Researchers group meditation into three types: focused attention, open monitoring (such as mindfulness and meditation apps) and automatic self-transcending, which is TM. TM is the only one that is effortless, and it is associated with alpha-1 brain waves, linked to the mind turning inward.",
+    // Rows follow the comparison graphic on tm.org ("Forms of meditation").
+    comparisonTitle: "The three types of meditation",
+    comparisonSource: "Source: tm.org",
+    rowLabels: {
+      effort: "Mental effort",
+      eeg: "EEG pattern",
+      waves: "Brain wave activity",
+      meaning: "What it reflects",
+    },
     types: [
-      { name: "Focused attention", note: null, isTm: false },
+      {
+        name: "Focused attention",
+        note: null,
+        effort: "Strong effort",
+        wave: "gamma",
+        waves: "Gamma, 20–50 Hz",
+        meaning: "Logical thinking, problem-solving",
+        isTm: false,
+      },
       {
         name: "Open monitoring",
-        note: "Such as mindfulness and meditation apps",
+        note: "Mindfulness and meditation apps",
+        effort: "Moderate effort",
+        wave: "theta",
+        waves: "Theta, 5–8 Hz",
+        meaning: "Internal mental processing",
         isTm: false,
       },
       {
         name: "Automatic self-transcending",
         note: "Transcendental Meditation",
+        effort: "Effortless",
+        wave: "alpha",
+        waves: "Alpha-1, 8–10 Hz",
+        meaning: "Inward direction of attention",
         isTm: true,
       },
     ],
-    tmTags: ["Effortless", "Alpha-1 brain waves"],
   },
   deepRest: {
     title: "Deep Rest With an Alert Mind",
@@ -131,8 +170,16 @@ export const solution = {
       "Researchers describe this as a distinct state of consciousness, different from waking, sleeping and dreaming. In all, the benefits of TM have been explored in more than 480 published studies.",
     ],
     chartTitle: "Changes during TM vs eyes-closed rest",
-    markers: ["Breathing rate", "Skin conductance", "Blood lactate"],
-    markerNote: "Larger drop during TM",
+    // Effect sizes read from the tm.org chart of Dillbeck & Orme-Johnson (1987); 0 to -1.0 scale.
+    chartAxis: "Change during practice (effect size)",
+    chartLegend: { rest: "Eyes-closed rest", tm: "TM technique" },
+    chartTicks: [0, -0.2, -0.4, -0.6, -0.8, -1],
+    markers: [
+      { label: "Breathing rate", rest: -0.12, tm: -0.45, p: "p < .05" },
+      { label: "Skin conductance", rest: -0.17, tm: -0.85, p: "p < .05" },
+      { label: "Blood lactate", rest: -0.23, tm: -0.71, p: "p < .01" },
+    ],
+    chartSource: "Chart adapted from tm.org",
     chartCaption:
       "A 1987 review found larger drops in breathing rate, skin conductance and blood lactate during TM than during ordinary eyes-closed rest.",
     source:
@@ -150,7 +197,7 @@ export const solution = {
     ],
     cta: "Book a Conversation",
   },
-};
+} as const;
 
 export const heartHealth = {
   eyebrow: "Stress, Blood Pressure and Heart Health",
